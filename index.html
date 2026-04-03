@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لمسة - طلب حذف الحساب</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        h2 { color: #e91e63; /* Pink color to match your app theme */ }
+        p { font-size: 14px; color: #666; margin-bottom: 20px; line-height: 1.5; }
+        .form-group { margin-bottom: 15px; text-align: right; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        input {
+            width: 100%; padding: 10px; border: 1px solid #ddd;
+            border-radius: 6px; box-sizing: border-box; font-size: 14px;
+        }
+        button {
+            background-color: #e91e63; color: white; border: none;
+            padding: 12px 20px; border-radius: 6px; width: 100%;
+            font-size: 16px; font-weight: bold; cursor: pointer;
+            margin-top: 10px; transition: background-color 0.3s;
+        }
+        button:hover { background-color: #c2185b; }
+        #success-message {
+            display: none; background-color: #d4edda; color: #155724;
+            padding: 15px; border-radius: 6px; margin-top: 20px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>طلب حذف الحساب</h2>
+    <p> . يرجى إدخال البريد الإلكتروني المرتبط بحسابك. سيتم طلب حذف حسابك وجميع بياناتك المرتبطة به نهائياً خلال 7 أيام عمل.</p>
+
+    <form id="deleteForm" action="https://formspree.io/f/mwvwrbdj" method="POST">
+        <div class="form-group">
+            <label for="email">البريد الإلكتروني:</label>
+            <input type="email" id="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
+        </div>
+        <div class="form-group">
+            <label for="phone">رقم الهاتف (اختياري):</label>
+            <input type="tel" id="phone" name="phone" placeholder="أدخل رقم هاتفك للتأكيد">
+        </div>
+        
+        <input type="hidden" name="_subject" value="New Account Deletion Request - Lamsa App">
+        
+        <button type="submit" id="submitBtn">تأكيد طلب الحذف</button>
+    </form>
+
+    <div id="success-message">
+        تم استلام طلبك بنجاح. سيتم مسح بياناتك قريباً.
+    </div>
+</div>
+
+<script>
+    var form = document.getElementById("deleteForm");
+    
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault(); // Prevents default redirection
+        var status = document.getElementById("success-message");
+        var btn = document.getElementById("submitBtn");
+        
+        btn.innerText = "جاري الإرسال...";
+        btn.disabled = true;
+
+        var data = new FormData(event.target);
+        fetch(event.target.action, {
+            method: form.method,
+            body: data,
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            if (response.ok) {
+                form.style.display = "none";
+                status.style.display = "block";
+            } else {
+                btn.innerText = "حدث خطأ، حاول مرة أخرى";
+                btn.disabled = false;
+            }
+        }).catch(error => {
+            btn.innerText = "حدث خطأ، حاول مرة أخرى";
+            btn.disabled = false;
+        });
+    });
+</script>
+
+</body>
+</html>
